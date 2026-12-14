@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "970181027758",
+    "project_id": "modul6-aaec9",
+    "storage_bucket": "modul6-aaec9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970181027758:android:f77700da3ee08ff6888a3f",
+        "android_client_info": {
+          "package_name": "com.figa.modul6mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5GgQPM7uwQmvh7Z7ADo6YZuLBmDrpE9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
