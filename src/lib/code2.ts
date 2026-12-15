@@ -5,11 +5,11 @@ import * as Notifications from 'expo-notifications';
 let activeReminderId: string | null = null;
 
 // 1.2 FUNCTION: START MISSION & SCHEDULE TIMER
-export async function startMissionWithReminder() {
-  activeReminderId = await Notifications.scheduleNotificationAsync({
+export async function startMissionWithReminder(): Promise<string> {
+  const id = await Notifications.scheduleNotificationAsync({
     content: {
       title: 'Tactical HQ Alert',
-      body: 'Operative! Only 5 minutes remaining to secure your sector!',
+      body: 'Operative! Only 30 minutes remaining to secure your sector!',
       sound: true,
     },
     trigger: {
@@ -19,18 +19,21 @@ export async function startMissionWithReminder() {
     },
   });
 
-  console.log('Reminder scheduled with ID:', activeReminderId);
+  activeReminderId = id;
+  console.log('Reminder scheduled with ID:', id);
+  return id;
 }
 
 // 1.3 FUNCTION: COMPLETE MISSION & CANCEL ALARM EARLY
-export async function completeMissionAndCancelAlert() {
+export async function completeMissionAndCancelAlert(): Promise<boolean> {
   if (!activeReminderId) {
     console.log('No active reminder to cancel.');
-    return;
+    return false;
   }
 
   await Notifications.cancelScheduledNotificationAsync(activeReminderId);
 
   activeReminderId = null;
   console.log('Mission accomplished! Scheduled alarm successfully canceled.');
+  return true;
 }
